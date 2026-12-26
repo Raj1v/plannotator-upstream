@@ -1372,7 +1372,7 @@ function TourThreadPane({
                   </div>
                 )}
                 <article
-                  className="ib-message"
+                  className="ib-message" data-last=""
                   data-author={m.author.kind}
                   data-tour-message={asks ? 'ask' : warm ? 'warm' : view.reply ? 'reply' : undefined}
                   onClickCapture={

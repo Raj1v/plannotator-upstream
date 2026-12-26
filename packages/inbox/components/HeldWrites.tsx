@@ -11,6 +11,7 @@ import { outboxLine } from '../machines';
  * never out of sight.
  */
 export function HeldWrites({ entries, machine, messages, onDismiss }: { entries: readonly OutboxView[]; messages?: readonly InboxMessageWire[]; machine: Pick<MachineView, 'name' | 'state'> | null; onDismiss?: (key: string) => void }) {
+  const last = entries.findLast((entry) => entry.words && outboxLine(entry, machine));
   return (
     <>
       {entries.map((entry) => {
@@ -19,7 +20,7 @@ export function HeldWrites({ entries, machine, messages, onDismiss }: { entries:
         const state = <OutboxStateLine line={line} machine={machine} onDismiss={onDismiss ? () => onDismiss(entry.key) : undefined} />;
         if (!entry.words) return <div key={entry.key} data-outbox={entry.key} data-outbox-state={entry.state}>{state}</div>;
         return (
-          <article key={entry.key} className="ib-message" data-author="person" data-outbox={entry.key} data-outbox-state={entry.state}>
+          <article key={entry.key} className="ib-message" data-author="person" data-outbox={entry.key} data-outbox-state={entry.state} data-last={entry === last ? '' : undefined}>
             <div className="ib-fline ib-is-open">
               <span className="ib-mk ib-big" aria-hidden="true">
                 <Icon name="reply" />

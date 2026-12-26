@@ -715,6 +715,8 @@ button.ib-co-reason:hover { background: var(--co-step); }
    as much room at its end, so the last message scrolls clear of the box. The foot draws no band, line or shadow, and a
    press between its parts reaches the message under it; Reply's row and the open box are each a rounded box of their own. */
 /* It stops a corner's radius above the box's bottom edge, so no word shows in the box's rounded bottom corners. */
+/* Not inherited: only the feed itself reads it, and inherited, the first letter typed restyled the whole chat. */
+@property --co-foot { syntax: '*'; inherits: false; }
 .pn-inbox [data-co-chat] > .ib-pbody { margin-bottom: min(0px, calc(26px - var(--co-foot, 0px))); scroll-padding-bottom: var(--co-foot, 0px); }
 /* Room for the box whatever else sets the thread's padding: a short screen's keyboard takes it all, and decision mode's
    pill asks for 64 px over the foot (inbox.css), kept here on top of the box. */
@@ -726,6 +728,8 @@ button.ib-co-reason:hover { background: var(--co-step); }
 .pn-inbox [data-co-chat] > .ib-pbody > .ib-npill-wrap { bottom: -14px; }
 /* A chat can take over a scrolling thread during navigation. Drop its shadow immediately, without the thread's fade. */
 .pn-inbox [data-co-chat] > .ib-pfoot, .pn-inbox [data-co-chat] > .ib-pfoot[data-under] { border-top: 0; background: transparent; box-shadow: none; transition: none; pointer-events: none; }
+/* Its own layer: WebKit drew the box's shadow again on every frame the messages scrolled under it. */
+.pn-inbox [data-co-chat] > .ib-pfoot { will-change: opacity; }
 .pn-inbox [data-co-chat] > .ib-pfoot > * { pointer-events: auto; }
 .pn-inbox [data-co-chat] > .ib-pfoot .ib-rbox { margin-bottom: 0; }
 .pn-inbox [data-co-chat] > .ib-pfoot > :is(.ib-archnote, .ib-acts:not(.ib-footrow), [data-foot-error], [data-foot-held], .ib-error) { padding: 8px 12px; border-radius: 14px; background: var(--card); }

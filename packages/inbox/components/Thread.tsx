@@ -4935,7 +4935,7 @@ export function ThreadPane({ coordinatorChat = false, showSubagents, fileHost, f
               className="ib-message"
               key={rowKey(message)}
               data-sending={preview && !preview.failed ? '' : undefined} data-outbox={held?.key} data-outbox-state={held?.state}
-              data-send-tail={message === feed.at(-1) && !isAgent && launchOn ? '' : undefined}
+              data-last={message === feed.at(-1) && !visibleOutbox.some((entry) => entry.words && outboxLine(entry, machine)) ? '' : undefined} data-send-tail={message === feed.at(-1) && !isAgent && launchOn ? '' : undefined}
               data-author={coordinatorChat && message.coordinator_note ? 'agent' : message.author.kind}
               data-message-article={message.id}
               data-co-reply={ownReply ? '' : undefined} aria-label={coordinatorChat ? nameSaid : undefined}

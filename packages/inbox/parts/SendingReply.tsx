@@ -13,7 +13,7 @@ export function SendingReply({ sends, held, machine }: { sends: readonly SendDra
   return (
     <>
       {shown.map((send) => (
-        <article key={send.key} className="ib-message" data-author="person" data-message-article={send.key} data-sending={send.failed ? undefined : ''}>
+        <article key={send.key} className="ib-message" data-author="person" data-message-article={send.key} data-sending={send.failed ? undefined : ''} data-last={send === shown.at(-1) ? '' : undefined}>
           <div className="ib-fline ib-is-open">
             <span className="ib-mk ib-big" aria-hidden="true">
               <Icon name="reply" />

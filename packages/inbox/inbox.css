@@ -14178,20 +14178,22 @@ button.ib-ctxn-chip:focus-visible { outline: 2px solid color-mix(in oklch, var(-
 /* The receipt and the run share a baseline. A pending send already occupies that space. */
 .ib-send-status { display: block; color: var(--muted-foreground); font-size: var(--ib-fs-12-5, 12.5px); line-height: 1.5; margin-top: 10px; }
 .ib-message[data-send-tail] .ib-msg > :is(.ib-send-status, .ib-run, .ib-delivered) { min-height: 26px; }
+/* `data-last` is set by the thread (Thread.tsx, HeldWrites.tsx, SendingReply.tsx). Not `:last-of-type`: with it WebKit
+   restyles every message in the thread each time one is added, so a long coordinator chat stutters on an iPhone. */
 /* Without a run, Take back can arrive one paint after Saved. Give all three
    states the button's height from the first paint of the reply. */
-.ib-pane:not([data-co-chat]) .ib-message:last-of-type:not([data-send-tail]) .ib-msg > :is(.ib-send-status, .ib-delivered:not(.ib-undl)) {
+.ib-pane:not([data-co-chat]) .ib-message[data-last]:not([data-send-tail]) .ib-msg > :is(.ib-send-status, .ib-delivered:not(.ib-undl)) {
   min-height: 26px;
   align-content: center;
 }
 /* A phone's receipt wraps. Give Sending the same two lines, with Take back
    beside the text. Longer explanations and recovery actions can still grow. */
 @media (max-width: 480px) {
-  .pn-inbox .ib-pane .ib-message:last-of-type:not([data-send-tail]) .ib-msg > :is(.ib-send-status, .ib-delivered[data-delivery="saved"]:not(.ib-undl)) {
+  .pn-inbox .ib-pane .ib-message[data-last]:not([data-send-tail]) .ib-msg > :is(.ib-send-status, .ib-delivered[data-delivery="saved"]:not(.ib-undl)) {
     line-height: 1.5;
     min-height: 2lh;
   }
-  .pn-inbox .ib-pane:not([data-co-chat]) .ib-message:last-of-type .ib-delivered[data-delivery="saved"]:not(.ib-undl, [data-link-command]) > .ib-dl-main {
+  .pn-inbox .ib-pane:not([data-co-chat]) .ib-message[data-last] .ib-delivered[data-delivery="saved"]:not(.ib-undl, [data-link-command]) > .ib-dl-main {
     flex: 1 1 0;
   }
 }
